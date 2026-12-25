@@ -87,4 +87,4 @@ routes/web.php         daftar route dan aturan role
 
 ## Penulis
 
-Aldi Aulia Ramadhani, Teknik Informatika.
+Aldi Aulia Ramadhani.
