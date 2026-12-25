@@ -1,0 +1,80 @@
+GUDANG - SISTEM INFORMASI MANAJEMEN GUDANG
+Panduan Instalasi dan Akun Login
+==========================================================
+
+A. KEBUTUHAN
+------------
+- Laragon (sudah ada Apache, MySQL 8, dan Composer) atau lingkungan yang setara
+- PHP 8.3 dengan ekstensi: zip, gd, pdo_mysql
+- Koneksi internet (untuk composer install dan memuat Bootstrap, Chart.js, serta font)
+
+B. LANGKAH INSTALASI
+--------------------
+1. Jalankan Laragon, klik "Start All" (Apache dan MySQL harus menyala).
+
+2. Ekstrak file ZIP. Letakkan folder "gudang" di folder www Laragon,
+   contoh: C:\laragon\www\gudang
+
+3. Buat database kosong bernama "gudang" lewat HeidiSQL atau phpMyAdmin
+   (Laragon > tombol Database).
+
+4. Buka Terminal Laragon, masuk ke folder project:
+       cd C:\laragon\www\gudang
+
+5. Pasang library:
+       composer install
+
+6. Salin file konfigurasi:
+       copy .env.example .env
+
+   Isi koneksi database di .env sudah sesuai Laragon:
+       DB_HOST=127.0.0.1
+       DB_PORT=3306
+       DB_DATABASE=gudang
+       DB_USERNAME=root
+       DB_PASSWORD=   (kosong)
+
+7. Buat kunci aplikasi:
+       php artisan key:generate
+
+8. Buat tabel dan akun awal:
+       php artisan migrate --seed
+
+   (Alternatif: impor file gudang.sql lewat HeidiSQL/phpMyAdmin ke database
+   "gudang" sebagai pengganti langkah 8. Jangan memakai keduanya sekaligus.)
+
+9. Hubungkan folder foto barang:
+       php artisan storage:link
+
+10. Jalankan aplikasi:
+       php artisan serve
+
+11. Buka browser: http://127.0.0.1:8000
+
+C. AKUN LOGIN
+-------------
+Role          Email                    Password
+------------  -----------------------  -----------
+Super Admin   superadmin@gudang.test   Gudang123!
+Admin         admin@gudang.test        Admin123!
+Petugas       petugas@gudang.test      Petugas123!
+
+Hak akses singkat:
+- Super Admin : semua fitur, termasuk Pengguna dan Pengaturan.
+- Admin       : barang, kategori, supplier, transaksi, persetujuan, laporan, analisis stok.
+- Petugas     : dashboard, lihat barang, input barang masuk, mengajukan barang keluar.
+
+D. DATABASE
+-----------
+- Nama database : gudang (MySQL)
+- Struktur dibuat oleh migration (php artisan migrate).
+- Tabel: users, categories, suppliers, products, stock_ins, stock_in_details,
+  stock_outs, stock_out_details, stock_requests (ditambah tabel bawaan Laravel).
+- File gudang.sql adalah hasil ekspor database untuk impor manual.
+
+E. JIKA TERJADI MASALAH
+-----------------------
+- "could not find driver" / error zip atau gd: aktifkan ekstensi di Laragon
+  (Menu > PHP > Extensions), lalu buka terminal baru.
+- Halaman error 500 setelah ganti pengaturan: php artisan optimize:clear
+- Composer lambat atau timeout: coba jaringan lain.
